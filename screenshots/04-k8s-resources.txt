@@ -1,0 +1,20 @@
+$ kubectl -n devops-app get deploy,rs,pods,svc,hpa -o wide
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/devops-app   3/3     3            3           6m32s   devops-app   devops-mini-app:latest   app=devops-app
+
+NAME                                    DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                   SELECTOR
+replicaset.apps/devops-app-6d8645c6     3         3         3       3m22s   devops-app   devops-mini-app:latest   app=devops-app,pod-template-hash=6d8645c6
+replicaset.apps/devops-app-6ff99c44f8   0         0         0       6m32s   devops-app   devops-mini-app:latest   app=devops-app,pod-template-hash=6ff99c44f8
+replicaset.apps/devops-app-76c7598b7    0         0         0       6m31s   devops-app   devops-mini-app:latest   app=devops-app,pod-template-hash=76c7598b7
+
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+pod/devops-app-6d8645c6-l2mnp   1/1     Running   0          3m22s   10.244.0.21   devops-mini-control-plane   <none>           <none>
+pod/devops-app-6d8645c6-ngmj7   1/1     Running   0          3m11s   10.244.0.23   devops-mini-control-plane   <none>           <none>
+pod/devops-app-6d8645c6-xplvs   1/1     Running   0          3m16s   10.244.0.22   devops-mini-control-plane   <none>           <none>
+
+NAME                 TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/devops-app   NodePort   10.96.128.41   <none>        80:30080/TCP   7m    app=devops-app
+
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/devops-app   Deployment/devops-app   cpu: 18%/70%   3         6         3          6m32s
+

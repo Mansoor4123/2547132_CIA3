@@ -1,0 +1,12 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: devops-mini
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080   # app NodePort
+        hostPort: 30080
+      - containerPort: 30090   # Prometheus NodePort
+        hostPort: 30090
+      - containerPort: 30030   # Grafana NodePort
+        hostPort: 30030

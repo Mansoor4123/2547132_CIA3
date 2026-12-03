@@ -1,0 +1,14 @@
+$ kubectl -n devops-app rollout history deploy/devops-app
+deployment.apps/devops-app 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+
+
+$ kubectl -n devops-app get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+devops-app-6d8645c6-l2mnp   1/1     Running   0          3m22s   10.244.0.21   devops-mini-control-plane   <none>           <none>
+devops-app-6d8645c6-ngmj7   1/1     Running   0          3m11s   10.244.0.23   devops-mini-control-plane   <none>           <none>
+devops-app-6d8645c6-xplvs   1/1     Running   0          3m16s   10.244.0.22   devops-mini-control-plane   <none>           <none>
+

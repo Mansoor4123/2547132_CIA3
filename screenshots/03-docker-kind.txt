@@ -1,0 +1,14 @@
+$ docker images devops-mini-app
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+devops-mini-app:latest   1e38146d8a38        229MB         49.4MB        
+
+$ kind get clusters
+devops-mini
+exam
+z2h
+
+$ kubectl get nodes -o wide
+NAME                        STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+devops-mini-control-plane   Ready    control-plane   3m49s   v1.31.0   172.23.0.5    <none>        Debian GNU/Linux 12 (bookworm)   6.12.72-linuxkit   containerd://1.7.18
+

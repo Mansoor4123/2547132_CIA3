@@ -1,0 +1,6 @@
+$ kubectl top pods -n devops-app
+NAME                        CPU(cores)   MEMORY(bytes)   
+devops-app-6d8645c6-l2mnp   10m          43Mi            
+devops-app-6d8645c6-ngmj7   9m           43Mi            
+devops-app-6d8645c6-xplvs   8m           43Mi            
+

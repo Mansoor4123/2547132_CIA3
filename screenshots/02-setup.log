@@ -1,0 +1,111 @@
+==> 1. Creating kind cluster
+==> 2. Installing metrics-server (for kubectl top / HPA)
+serviceaccount/metrics-server unchanged
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader unchanged
+clusterrole.rbac.authorization.k8s.io/system:metrics-server unchanged
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader unchanged
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator unchanged
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server unchanged
+service/metrics-server unchanged
+deployment.apps/metrics-server configured
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io unchanged
+deployment.apps/metrics-server patched
+==> 3. Installing Prometheus + Grafana (kube-prometheus-stack)
+Release "monitoring" has been upgraded. Happy Helming!
+NAME: monitoring
+LAST DEPLOYED: Thu Dec  3 20:44:26 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 2
+NOTES:
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=monitoring"
+
+Get Grafana 'admin' user password by running:
+
+  kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+configmap/devops-app-dashboard unchanged
+==> 4. Building and loading app image
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 496B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 120B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 129B done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [5/6] COPY app/ .
+#7 CACHED
+
+#8 [3/6] COPY app/requirements.txt .
+#8 CACHED
+
+#9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/6] RUN useradd -m appuser
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:244424116d12429f1032b21533370d09bd56e5aad08775405327fc83e2337534 done
+#11 exporting config sha256:bb128302f78121b95c807fe4049ed22f9987fb2cdc93f035d866640c84de9b50 done
+#11 exporting attestation manifest sha256:ba7d8341a4c46f7625c30903b4ab59ade1d38535812fae5986540ac8b875811d done
+#11 exporting manifest list sha256:1e38146d8a38b0625c512a6ab1c626a752c4ef1b65e4c2934e677575972f52f6 done
+#11 naming to docker.io/library/devops-mini-app:latest done
+#11 unpacking to docker.io/library/devops-mini-app:latest done
+#11 DONE 0.1s
+Image: "devops-mini-app:latest" with ID "sha256:1e38146d8a38b0625c512a6ab1c626a752c4ef1b65e4c2934e677575972f52f6" not yet present on node "devops-mini-control-plane", loading...
+==> 5. Deploying app
+namespace/devops-app unchanged
+deployment.apps/devops-app created
+horizontalpodautoscaler.autoscaling/devops-app created
+namespace/devops-app unchanged
+prometheusrule.monitoring.coreos.com/devops-app-alerts unchanged
+service/devops-app unchanged
+servicemonitor.monitoring.coreos.com/devops-app unchanged
+deployment.apps/devops-app restarted
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "devops-app" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-app" rollout to finish: 1 old replicas are pending termination...
+deployment "devops-app" successfully rolled out
+
+App:        http://localhost:30080
+Prometheus: http://localhost:30090
+Grafana:    http://localhost:30030   (admin / admin123)

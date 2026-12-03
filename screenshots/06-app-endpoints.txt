@@ -1,0 +1,24 @@
+$ kubectl -n devops-app get servicemonitor,prometheusrule
+NAME                                              AGE
+servicemonitor.monitoring.coreos.com/devops-app   7m
+
+NAME                                                     AGE
+prometheusrule.monitoring.coreos.com/devops-app-alerts   7m
+
+$ curl -s localhost:30080/
+{"message":"Hello from the DevOps mini project!","pod":"devops-app-6d8645c6-xplvs","version":"1.0.0"}
+
+$ curl -s localhost:30080/api/items | head -c 300
+[{"id":1,"name":"Docker"},{"id":2,"name":"Kubernetes"},{"id":3,"name":"Prometheus"},{"id":4,"name":"x"},{"id":5,"name":"x"},{"id":6,"name":"x"},{"id":7,"name":"x"},{"id":8,"name":"x"},{"id":9,"name":"x"},{"id":10,"name":"x"},{"id":11,"name":"x"},{"id":12,"name":"x"},{"id":13,"name":"x"},{"id":14,"na
+$ curl -s localhost:30080/health
+{"status":"ok"}
+
+$ curl -s localhost:30080/metrics | grep -E '^app_requests_total' | head -8
+app_requests_total{method="GET",path="/health",status="200"} 58.0
+app_requests_total{method="GET",path="/",status="200"} 131.0
+app_requests_total{method="GET",path="/api/items",status="200"} 123.0
+app_requests_total{method="GET",path="/api/slow",status="200"} 116.0
+app_requests_total{method="POST",path="/api/items",status="400"} 130.0
+app_requests_total{method="GET",path="/does-not-exist",status="404"} 127.0
+app_requests_total{method="POST",path="/api/items",status="201"} 129.0
+

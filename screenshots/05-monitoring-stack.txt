@@ -1,0 +1,23 @@
+$ helm list -A
+NAME      	NAMESPACE 	REVISION	UPDATED                             	STATUS  	CHART                       	APP VERSION
+monitoring	monitoring	2       	2026-12-03 20:44:26.292946 +0530 IST	deployed	kube-prometheus-stack-94.4.1	v0.95.2    
+
+$ kubectl -n monitoring get pods,svc
+NAME                                                         READY   STATUS    RESTARTS   AGE
+pod/alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          3m5s
+pod/monitoring-grafana-7b5c9655b8-zsrxj                      3/3     Running   0          3m21s
+pod/monitoring-kube-prometheus-operator-77d8664499-ffzt4     1/1     Running   0          3m21s
+pod/monitoring-kube-state-metrics-7cd8689fcf-g9w8w           1/1     Running   0          3m21s
+pod/monitoring-prometheus-node-exporter-4676g                1/1     Running   0          3m21s
+pod/prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          3m5s
+
+NAME                                              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                         AGE
+service/alertmanager-operated                     ClusterIP   None            <none>        9093/TCP,9094/TCP,9094/UDP      3m5s
+service/monitoring-grafana                        NodePort    10.96.181.95    <none>        80:30030/TCP                    3m21s
+service/monitoring-kube-prometheus-alertmanager   ClusterIP   10.96.53.171    <none>        9093/TCP,8080/TCP               3m21s
+service/monitoring-kube-prometheus-operator       ClusterIP   10.96.137.198   <none>        443/TCP                         3m21s
+service/monitoring-kube-prometheus-prometheus     NodePort    10.96.214.117   <none>        9090:30090/TCP,8080:32502/TCP   3m21s
+service/monitoring-kube-state-metrics             ClusterIP   10.96.156.116   <none>        8080/TCP                        3m21s
+service/monitoring-prometheus-node-exporter       ClusterIP   10.96.32.130    <none>        9100/TCP                        3m21s
+service/prometheus-operated                       ClusterIP   None            <none>        9090/TCP                        3m5s
+

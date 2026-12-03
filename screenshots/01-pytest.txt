@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.7, pytest-8.3.2, pluggy-1.7.0 -- /Users/mansoor/Desktop/TRI 5/DEVOPS/2547132_cia3/.venv/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /Users/mansoor/Desktop/TRI 5/DEVOPS/2547132_cia3/app
+collecting ... collected 6 items
+
+test_app.py::test_index PASSED                                           [ 16%]
+test_app.py::test_health PASSED                                          [ 33%]
+test_app.py::test_list_items PASSED                                      [ 50%]
+test_app.py::test_add_item PASSED                                        [ 66%]
+test_app.py::test_add_item_validation PASSED                             [ 83%]
+test_app.py::test_metrics_endpoint PASSED                                [100%]
+
+============================== 6 passed in 0.29s ===============================
