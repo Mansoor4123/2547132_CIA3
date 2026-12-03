@@ -60,7 +60,6 @@ jobs:
           tags: |
             ${{ steps.meta.outputs.image }}:${{ github.sha }}
             ${{ steps.meta.outputs.image }}:latest
-            ${{ env.IMAGE_NAME }}:latest
 
   # ---------------- CD: deploy to a Kubernetes (kind) cluster ----------------
   deploy:
